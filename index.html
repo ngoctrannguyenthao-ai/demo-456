@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniResearch - Nền Tảng NCKH Toàn Diện</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7', // Primary Blue
+                            900: '#0c4a6e', // Dark Blue
+                        },
+                        accent: {
+                            500: '#10b981', // Emerald
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations and scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-active {
+            background-color: #0284c7 !important;
+            color: white !important;
+            border-color: #0284c7 !important;
+        }
+
+        .hero-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-slate-50 selection:bg-brand-500 selection:text-white">
+
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/30">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <span class="font-serif font-black text-2xl text-slate-900 tracking-tight">Uni<span class="text-brand-600">Research</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#databases" class="text-slate-600 hover:text-brand-600 font-medium transition">Cơ sở dữ liệu</a>
+                    <a href="#library" class="text-slate-600 hover:text-brand-600 font-medium transition">Thư viện</a>
+                    <a href="#outline" class="text-slate-600 hover:text-brand-600 font-medium transition">Outline Builder</a>
+                    <a href="#community" class="text-slate-600 hover:text-brand-600 font-medium transition">Cộng đồng</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#" class="text-brand-600 font-semibold hover:text-brand-800 transition">Đăng nhập</a>
+                    <a href="#" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-full font-semibold transition shadow-md hover:shadow-lg">Bắt đầu ngay</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-pattern pt-20 pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-100 text-brand-600 text-sm font-semibold mb-6">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    Nền tảng hỗ trợ NCKH số 1 cho người mới
+                </div>
+                <h1 class="text-5xl md:text-6xl font-serif font-black text-slate-900 leading-tight mb-6">
+                    Hành trình Nghiên Cứu <br>Không Còn <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-accent-500">Đơn Độc</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed max-w-3xl mx-auto">
+                    Hệ sinh thái toàn diện: Từ việc tra cứu cơ sở dữ liệu học thuật, hướng dẫn viết đề cương (Outline), thư viện tài liệu đến Cộng đồng hỗ trợ khảo sát chéo. Mọi thứ bạn cần để hoàn thành đề tài NCKH xuất sắc.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#databases" class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-xl shadow-brand-500/20 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i> Khám phá CSDL Học thuật
+                    </a>
+                    <a href="#community" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-8 py-4 rounded-full font-bold text-lg transition shadow-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-users"></i> Tham gia Cộng đồng
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="databases" class="py-20 bg-slate-900 text-white relative">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20"></div>
+            <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-bold tracking-widest text-accent-500 uppercase mb-3">Tính năng cốt lõi</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold mb-4">Kho Thông Tin CSDL Học Thuật</h3>
+                <p class="text-slate-400 text-lg">Bạn bối rối không biết tìm tài liệu ở đâu? Khám phá hướng dẫn chi tiết về các nền tảng xuất bản và tìm kiếm tri thức hàng đầu thế giới.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Database List (Tabs) -->
+                <div class="w-full lg:w-1/3 flex flex-col gap-2" id="db-tabs">
+                    <!-- Tabs will be rendered by JS -->
+                </div>
+
+                <!-- Database Content Panel -->
+                <div class="w-full lg:w-2/3 bg-slate-800 rounded-2xl border border-slate-700 p-8 shadow-2xl relative min-h-[450px]" id="db-content-panel">
+                    <!-- Content will be rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="library" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4">Thư Viện Tài Liệu Nền Tảng</h2>
+                    <p class="text-slate-600 text-lg">Được tổ chức bài bản, chọn lọc kỹ lưỡng giúp người mới không bị choáng ngợp trước biển thông tin học thuật.</p>
+                </div>
+                <a href="#" class="mt-4 md:mt-0 text-brand-600 font-semibold hover:text-brand-800 flex items-center gap-1">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div class="w-12 h-12 bg-blue-50 text-brand-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Cẩm nang A-Z</h4>
+                    <p class="text-slate-600 text-sm mb-4">Các khái niệm cơ bản và quy trình 5 bước thực hiện đề tài NCKH chuẩn mực.</p>
+                    <a href="#" class="text-sm font-semibold text-brand-600 hover:underline">Đọc ngay &rarr;</a>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div class="w-12 h-12 bg-emerald-50 text-accent-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-accent-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Literature Review</h4>
+                    <p class="text-slate-600 text-sm mb-4">Phương pháp tìm kiếm, chọn lọc, lập ma trận và tổng hợp tài liệu chuyên nghiệp.</p>
+                    <a href="#" class="text-sm font-semibold text-brand-600 hover:underline">Đọc ngay &rarr;</a>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-quote-left"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Đạo đức & Trích dẫn</h4>
+                    <p class="text-slate-600 text-sm mb-4">Quy chuẩn APA, Harvard, cách dùng Zotero/Mendeley và tránh lỗi đạo văn (Plagiarism).</p>
+                    <a href="#" class="text-sm font-semibold text-brand-600 hover:underline">Đọc ngay &rarr;</a>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+                    <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-orange-600 group-hover:text-white transition">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-2">Danh mục Tạp chí</h4>
+                    <p class="text-slate-600 text-sm mb-4">Cập nhật danh sách ISI/Scopus và tạp chí trong nước uy tín (có tính điểm Hội đồng).</p>
+                    <a href="#" class="text-sm font-semibold text-brand-600 hover:underline">Đọc ngay &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="outline" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4">Hệ Thống Outline Builder</h2>
+                <p class="text-slate-600 text-lg">Tạm biệt việc bối rối không biết cấu trúc bài viết. Chúng tôi cung cấp bộ khung hướng dẫn từng bước chi tiết dựa trên phương pháp nghiên cứu của bạn.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Quantitative -->
+                <div class="rounded-3xl border border-slate-200 p-8 bg-slate-50 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-100 rounded-bl-full -z-0 opacity-50 group-hover:scale-110 transition duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-sm font-bold mb-6 shadow-sm">
+                            <i class="fa-solid fa-chart-pie text-brand-500"></i> Định lượng (Quantitative)
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Cấu trúc Nghiên cứu Định lượng</h3>
+                        <p class="text-slate-600 mb-6">Thích hợp cho các đề tài khảo sát diện rộng, kiểm định mô hình, tìm kiếm mối quan hệ nhân quả bằng số liệu.</p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">1</div>
+                                <span class="text-slate-700">Xác định Gap & Thiết lập mô hình nghiên cứu.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">2</div>
+                                <span class="text-slate-700">Đề xuất Giả thuyết (Hypotheses) dựa trên lý thuyết.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">3</div>
+                                <span class="text-slate-700">Thiết kế thang đo chuẩn Likert và bảng hỏi.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">4</div>
+                                <span class="text-slate-700">Quy trình phân tích dữ liệu (Cronbach's Alpha, EFA, Hồi quy).</span>
+                            </li>
+                        </ul>
+                        <button class="w-full bg-white border-2 border-brand-600 text-brand-600 hover:bg-brand-600 hover:text-white font-bold py-3 rounded-xl transition">Mở Template Định Lượng</button>
+                    </div>
+                </div>
+
+                <!-- Qualitative -->
+                <div class="rounded-3xl border border-slate-200 p-8 bg-slate-50 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent-100 rounded-bl-full -z-0 opacity-50 group-hover:scale-110 transition duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-sm font-bold mb-6 shadow-sm">
+                            <i class="fa-solid fa-comments text-accent-500"></i> Định tính (Qualitative)
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Cấu trúc Nghiên cứu Định tính</h3>
+                        <p class="text-slate-600 mb-6">Dành cho việc khám phá nguyên nhân sâu xa, hiện tượng mới, ý kiến cá nhân thông qua văn bản/lời nói.</p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-accent-100 text-accent-600 flex items-center justify-center text-xs font-bold">1</div>
+                                <span class="text-slate-700">Xây dựng Câu hỏi nghiên cứu mở (How, Why).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-accent-100 text-accent-600 flex items-center justify-center text-xs font-bold">2</div>
+                                <span class="text-slate-700">Thiết kế kịch bản phỏng vấn sâu (In-depth interview).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-accent-100 text-accent-600 flex items-center justify-center text-xs font-bold">3</div>
+                                <span class="text-slate-700">Chiến lược chọn mẫu định tính.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-accent-100 text-accent-600 flex items-center justify-center text-xs font-bold">4</div>
+                                <span class="text-slate-700">Kỹ thuật mã hóa (Coding) và phân tích theo chủ đề (Thematic Analysis).</span>
+                            </li>
+                        </ul>
+                        <button class="w-full bg-white border-2 border-accent-600 text-accent-600 hover:bg-accent-600 hover:text-white font-bold py-3 rounded-xl transition">Mở Template Định Tính</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="community" class="py-20 bg-brand-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Info Side -->
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6">Cộng Đồng Học Thuật & <br><span class="text-accent-500">Khảo Sát Chéo</span></h2>
+                    <p class="text-brand-100 text-lg mb-8 leading-relaxed">
+                        Không chỉ là nơi đặt câu hỏi để nhận được sự trợ giúp từ những người đi trước. UniResearch mang đến tính năng đột phá: <strong>Hệ thống Khảo sát chéo</strong> giúp giải quyết nút thắt lớn nhất của sinh viên - Thiếu hụt mẫu dữ liệu.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-accent-500 text-xl flex-shrink-0">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Diễn đàn Q&A Phân loại theo Tag</h4>
+                                <p class="text-brand-200 text-sm">Tìm kiếm dễ dàng các câu hỏi về #SPSS, #ResearchGap, #Citation... Có cơ chế vote câu trả lời hay nhất.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-brand-400 text-xl flex-shrink-0">
+                                <i class="fa-solid fa-handshake-angle"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Đăng form - Nhận phản hồi</h4>
+                                <p class="text-brand-200 text-sm">Cơ chế điểm tín nhiệm: Bạn giúp người khác trả lời khảo sát, form của bạn sẽ được ưu tiên hiển thị để người khác giúp lại.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <a href="#" class="inline-block bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transition">Vào Diễn đàn ngay</a>
+                    </div>
+                </div>
+
+                <!-- Preview UI Mockup Side -->
+                <div class="relative">
+                    <div class="bg-white rounded-2xl p-4 shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
+                        <!-- Mock Header -->
+                        <div class="border-b border-slate-100 pb-3 mb-4 flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white text-xs"><i class="fa-solid fa-flask"></i></div>
+                                <span class="font-bold text-slate-800">Q&A Feed</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-xs font-bold">Mới nhất</span>
+                                <span class="px-2 py-1 bg-brand-50 text-brand-600 rounded text-xs font-bold">Đang hot</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mock Post 1 -->
+                        <div class="mb-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <h5 class="font-bold text-slate-800 text-sm mb-1 hover:text-brand-600 cursor-pointer">Làm sao để chạy Cronbach's Alpha khi có biến bị loại?</h5>
+                            <div class="flex gap-2 mb-3">
+                                <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded">#SPSS</span>
+                                <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded">#ĐịnhLượng</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-slate-500">
+                                <span><i class="fa-solid fa-caret-up text-brand-500"></i> 42 votes</span>
+                                <span><i class="fa-regular fa-comment"></i> 15 answers</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mock Survey Post -->
+                        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 relative">
+                            <div class="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-bounce">Gấp</div>
+                            <h5 class="font-bold text-slate-800 text-sm mb-1 hover:text-brand-600 cursor-pointer">Khảo sát: Hành vi tiêu dùng xanh của Gen Z (Cần 50 mẫu)</h5>
+                            <p class="text-xs text-slate-600 mb-3">Mình sẽ trả điểm tín nhiệm / trả lời chéo ngay cho các bạn giúp mình form này ạ.</p>
+                            <div class="flex justify-between items-center text-xs text-slate-500">
+                                <span class="text-emerald-700 font-bold"><i class="fa-solid fa-bolt"></i> Khảo sát chéo</span>
+                                <button class="bg-emerald-600 text-white px-3 py-1 rounded shadow-sm hover:bg-emerald-700">Làm ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 animate-pulse">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold">Hệ thống ghi nhận</p>
+                            <p class="text-sm font-bold text-slate-800">+10 Điểm tín nhiệm</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 bg-slate-800 rounded flex items-center justify-center text-white"><i class="fa-solid fa-flask"></i></div>
+                    <span class="font-serif font-bold text-xl text-white">UniResearch</span>
+                </div>
+                <p class="text-sm mb-6 max-w-sm">Nền tảng hỗ trợ nghiên cứu khoa học toàn diện. Nơi chia sẻ kiến thức, kết nối cộng đồng và cung cấp công cụ đắc lực cho sinh viên, học viên.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-4">Tính năng</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition">CSDL Học thuật</a></li>
+                    <li><a href="#" class="hover:text-white transition">Thư viện tài liệu</a></li>
+                    <li><a href="#" class="hover:text-white transition">Outline Builder</a></li>
+                    <li><a href="#" class="hover:text-white transition">Hỏi đáp cộng đồng</a></li>
+                    <li><a href="#" class="hover:text-white transition">Khảo sát chéo</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">Pháp lý & Hỗ trợ</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition">Điều khoản sử dụng</a></li>
+                    <li><a href="#" class="hover:text-white transition">Quy tắc cộng đồng</a></li>
+                    <li><a href="#" class="hover:text-white transition">Chính sách bảo mật</a></li>
+                    <li><a href="#" class="hover:text-white transition">Liên hệ: support@uniresearch.vn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-sm text-center">
+            &copy; 2024 UniResearch Ecosystem. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Database Data
+        const dbData = [
+            {
+                id: 'scholar',
+                name: 'Google Scholar',
+                icon: 'fa-brands fa-google',
+                color: 'text-blue-500',
+                shortDesc: 'Công cụ phổ quát, dễ tiếp cận nhất.',
+                description: 'Google Scholar (GS) là công cụ tìm kiếm tài liệu học thuật miễn phí và phổ biến nhất. Nó lập chỉ mục toàn văn của các bài báo, luận án, sách, bản in trước từ hầu hết các nhà xuất bản học thuật và kho lưu trữ.',
+                pros: ['Hoàn toàn miễn phí, giao diện quen thuộc như Google Search.', 'Độ bao phủ rộng nhất, đa ngành nghề.', 'Tính năng theo dõi số lần trích dẫn (Cited by) rất hữu ích để tìm bài gốc.'],
+                cons: ['Chất lượng không đồng đều, chứa cả các nguồn chưa qua bình duyệt (peer-review).', 'Tùy chọn lọc tìm kiếm nâng cao còn hạn chế.'],
+                target: 'Người mới bắt đầu, sinh viên năm 1-2 cần tìm hiểu tổng quan về một chủ đề mới, tìm kiếm keyword.',
+                tips: 'Sử dụng dấu ngoặc kép " " để tìm chính xác cụm từ. Kết hợp với thư viện trường đại học để tải full-text thông qua link bên phải kết quả tìm kiếm.'
+            },
+            {
+                id: 'sciencedirect',
+                name: 'ScienceDirect',
+                icon: 'fa-solid fa-atom',
+                color: 'text-orange-500',
+                shortDesc: 'Cơ sở dữ liệu cốt lõi của Elsevier.',
+                description: 'Nền tảng hàng đầu cung cấp quyền truy cập vào kho tàng tài liệu khoa học khổng lồ, được bình duyệt chuyên sâu (peer-reviewed) thuộc sở hữu của nhà xuất bản Elsevier.',
+                pros: ['Chất lượng hàn lâm cực cao, 100% tài liệu được bình duyệt.', 'Hỗ trợ trích xuất trích dẫn (Export citation) chuẩn xác sang Mendeley/Zotero.', 'Cung cấp bài viết gợi ý (Recommended articles) rất sát với chủ đề đang đọc.'],
+                cons: ['Phần lớn yêu cầu trả phí hoặc tài khoản tổ chức/trường đại học để xem toàn văn (Full-text).'],
+                target: 'Sinh viên năm cuối làm khóa luận, học viên cao học, nghiên cứu sinh cần tài liệu chuẩn xác cho phần Literature Review.',
+                tips: 'Sử dụng tính năng "Advanced Search" để giới hạn tìm kiếm trong các tạp chí thuộc nhóm Q1/Q2 của ngành mình quan tâm.'
+            },
+            {
+                id: 'researchgate',
+                name: 'ResearchGate',
+                icon: 'fa-solid fa-network-wired',
+                color: 'text-emerald-500',
+                shortDesc: 'Mạng xã hội của các nhà khoa học.',
+                description: 'Thường được gọi là "Facebook của giới học thuật". Đây là nơi các nhà khoa học và sinh viên tạo hồ sơ, chia sẻ bài báo, theo dõi nghiên cứu của người khác và thảo luận chuyên môn.',
+                pros: ['Nơi tốt nhất để TẢI MIỄN PHÍ bài báo: Bạn có thể nhắn tin trực tiếp (Request full-text) cho tác giả.', 'Dễ dàng cập nhật các hướng nghiên cứu mới nhất từ các chuyên gia trong ngành.', 'Có mục hỏi đáp cộng đồng quốc tế chất lượng.'],
+                cons: ['Thông tin metatdata đôi khi do người dùng tự nhập nên có thể sai lệch chuẩn trích dẫn.', 'Đòi hỏi email đuôi .edu để đăng ký tài khoản đầy đủ chức năng.'],
+                target: 'Bất kỳ ai muốn kết nối, xin số liệu, xin bài báo hoặc tìm người hợp tác nghiên cứu.',
+                tips: 'Đừng ngại bấm "Request full text". Đa số các tác giả rất sẵn lòng gửi bản pre-print miễn phí cho bạn qua hệ thống tin nhắn.'
+            },
+            {
+                id: 'springer',
+                name: 'SpringerLink',
+                icon: 'fa-solid fa-book-journal-whills',
+                color: 'text-brand-500',
+                shortDesc: 'Kho sách và tạp chí đa ngành uy tín.',
+                description: 'Cung cấp quyền truy cập vào hàng triệu tài liệu khoa học từ Springer Nature, bao gồm tạp chí, sách, bách khoa toàn thư và tài liệu hội nghị.',
+                pros: ['Mạnh về các đầu sách (eBooks) chuyên khảo và giáo trình cơ bản.', 'Giao diện đọc trực tuyến (HTML) rất rõ ràng, hỗ trợ dịch tốt.', 'Độ uy tín cao ngang ngửa ScienceDirect.'],
+                cons: ['Tương tự ScienceDirect, chi phí truy cập cá nhân cao nếu trường không mua bản quyền.'],
+                target: 'Người cần tìm sách giáo trình chuyên sâu, lý thuyết nền tảng (Theoretical background) cho đề tài.',
+                tips: 'Bỏ chọn mục "Include Preview-Only content" để hệ thống chỉ hiển thị những bài báo/sách mà bạn có quyền tải miễn phí hoặc trường bạn đã mua.'
+            },
+            {
+                id: 'vjol',
+                name: 'VJOL (Việt Nam)',
+                icon: 'fa-solid fa-star',
+                color: 'text-red-500',
+                shortDesc: 'Tạp chí Khoa học Việt Nam trực tuyến.',
+                description: 'Vietnam Journals Online (VJOL) là cơ sở dữ liệu lưu trữ và cung cấp quyền truy cập mở đến các tạp chí khoa học xuất bản tại Việt Nam.',
+                pros: ['Nguồn tài liệu bằng Tiếng Việt dồi dào và chính thống nhất.', 'Phần lớn là truy cập mở (Open Access) miễn phí hoàn toàn.', 'Hữu ích để xem tình hình nghiên cứu trong nước.'],
+                cons: ['Công cụ tìm kiếm cơ bản, chưa có bộ lọc chuyên sâu.', 'Một số tạp chí chậm cập nhật số mới.'],
+                target: 'Sinh viên cần tìm bối cảnh nghiên cứu (Context) tại thị trường Việt Nam.',
+                tips: 'Hãy dùng VJOL để đối chiếu xem vấn đề bạn định nghiên cứu đã có ai làm tại Việt Nam chưa, từ đó dễ dàng chỉ ra Khoảng trống nghiên cứu (Research Gap).'
+            }
+        ];
+
+        let currentActiveDb = 'scholar';
+
+        function renderDbTabs() {
+            const container = document.getElementById('db-tabs');
+            container.innerHTML = '';
+            
+            dbData.forEach(db => {
+                const isActive = currentActiveDb === db.id;
+                const btn = document.createElement('button');
+                
+                btn.className = `w-full text-left p-4 rounded-xl border transition-all duration-300 flex items-start gap-4 group 
+                    ${isActive ? 'bg-slate-800 border-brand-500 shadow-md' : 'bg-transparent border-slate-700 hover:bg-slate-800/50 hover:border-slate-600'}`;
+                
+                btn.onclick = () => {
+                    currentActiveDb = db.id;
+                    renderDbTabs();
+                    renderDbContent();
+                };
+                
+                btn.innerHTML = `
+                    <div class="mt-1 w-10 h-10 rounded-lg flex items-center justify-center text-xl flex-shrink-0 ${isActive ? 'bg-brand-500/20 ' + db.color : 'bg-slate-800 text-slate-400 group-hover:text-slate-300'}">
+                        <i class="${db.icon}"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg ${isActive ? 'text-white' : 'text-slate-300 group-hover:text-white'}">${db.name}</h4>
+                        <p class="text-sm ${isActive ? 'text-brand-200' : 'text-slate-500'}">${db.shortDesc}</p>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderDbContent() {
+            const container = document.getElementById('db-content-panel');
+            const data = dbData.find(db => db.id === currentActiveDb);
+            
+            // Generate list items for pros and cons
+            const prosHtml = data.pros.map(pro => `<li class="flex items-start gap-2 mb-2"><i class="fa-solid fa-check text-accent-500 mt-1"></i> <span class="text-slate-300">${pro}</span></li>`).join('');
+            const consHtml = data.cons.map(con => `<li class="flex items-start gap-2 mb-2"><i class="fa-solid fa-xmark text-red-400 mt-1"></i> <span class="text-slate-300">${con}</span></li>`).join('');
+
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex items-center gap-4 mb-6 pb-6 border-b border-slate-700">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-3xl ${data.color}">
+                            <i class="${data.icon}"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-serif font-bold text-white">${data.name}</h3>
+                            <span class="inline-block mt-2 px-3 py-1 bg-brand-900 text-brand-300 text-xs font-bold rounded-full uppercase tracking-wider">Chi tiết nền tảng</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-lg text-slate-300 mb-8 leading-relaxed">${data.description}</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-slate-900/50 p-5 rounded-xl border border-slate-700/50">
+                            <h4 class="font-bold text-white mb-4 flex items-center gap-2"><i class="fa-regular fa-thumbs-up text-accent-500"></i> Ưu điểm nổi bật</h4>
+                            <ul class="text-sm">${prosHtml}</ul>
+                        </div>
+                        <div class="bg-slate-900/50 p-5 rounded-xl border border-slate-700/50">
+                            <h4 class="font-bold text-white mb-4 flex items-center gap-2"><i class="fa-regular fa-thumbs-down text-red-400"></i> Hạn chế cần lưu ý</h4>
+                            <ul class="text-sm">${consHtml}</ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-brand-900/30 border border-brand-800/50 rounded-xl p-5 mb-6">
+                        <h4 class="font-bold text-brand-400 mb-2">🎯 Đối tượng phù hợp:</h4>
+                        <p class="text-sm text-slate-300">${data.target}</p>
+                    </div>
+
+                    <div class="bg-accent-900/20 border border-accent-800/50 rounded-xl p-5 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-6xl text-accent-500/10"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h4 class="font-bold text-accent-400 mb-2 flex items-center gap-2 relative z-10"><i class="fa-solid fa-lightbulb"></i> Mẹo sử dụng (Pro-tip):</h4>
+                        <p class="text-sm text-slate-300 relative z-10 italic">${data.tips}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDbTabs();
+            renderDbContent();
+        });
+    </script>
+</body>
+</html>
